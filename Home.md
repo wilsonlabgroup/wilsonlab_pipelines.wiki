@@ -2,7 +2,7 @@
 
 ## [File organization](file_organization.md)
 
-## Common pre-processing
+## [Common pre-processing](common_preprocessing.md)
 
 ## DNAseq common steps 
 
