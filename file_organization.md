@@ -7,6 +7,7 @@ Using command line tool:
 ```bash
 mdwilson/external/tcag-client-1.4.2 
 ```
+Rename downloaded directory to the submission ID
 
 Download up-to-date inventory table:
 
