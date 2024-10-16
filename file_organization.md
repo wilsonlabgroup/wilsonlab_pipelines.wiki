@@ -14,6 +14,9 @@ Download up-to-date inventory table:
 Run renaming script to rename files based on inventory table:
 
 Back up `.ora` files onto dropbox:
+- Rename .ora file and then copy to Dropbox so they are backed up
 
-Convert `.ora` files to `fastq.gz`
+Convert `.ora` files to `fastq.gz` and do your processing
+- Remove your fastq.gz files from the cluster once you are done (** make sure your files are backed up**)
+
 
