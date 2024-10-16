@@ -19,6 +19,8 @@ Back up `.ora` files onto dropbox:
 Convert `.ora` files to `fastq.gz` and do your processing
 - Remove your fastq.gz files from the cluster once you are done (**make sure your files are backed up**)
 
+Dump unassigned reads to Dropbox (if not needed)
+
 ## Genome versions
 
 Shared genomes that can be used are in `mdwilson/genomes/`
