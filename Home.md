@@ -12,6 +12,18 @@
 
 ## RNAseq
 
+## Functional analysis
+
+* fish 
+* pathway enrichment
+* GREAT
+* network analysis
+* deeptools
+* motif analysis
+* scMappR
+
+## HiC
+
 ## Single Cell 
 
 ## [Job submission on HPC](https://github.com/wilsonlabgroup/wilsonlab_pipelines/wiki/Job-submission-on-HPC)
