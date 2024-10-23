@@ -13,3 +13,5 @@
 ## RNAseq
 
 ## Single Cell 
+
+## [Job submission on HPC](https://github.com/wilsonlabgroup/wilsonlab_pipelines/wiki/Job-submission-on-HPC)
