@@ -1,6 +1,4 @@
-# File organization
-
-## Downloading sequencing data from TCAG
+# Downloading sequencing data from TCAG
 
 * **Using the command line tool:**
 
@@ -66,7 +64,17 @@ Dump unassigned reads to Dropbox (if not needed)
 
 Tip: use [`rclone`](https://ostechnix.com/mount-dropbox-using-rclone-in-linux/) to mount dropbox and transfer data 
 
-## Genome folder organization and versions
+# Using the hpc archive space
+
+## Access the archive space
+
+Instructions can be found on the [Sickkids HPC wiki] (https://hpc.ccm.sickkids.ca/w/images/1/1c/HPC_Archive_Storage_Getting_Started-dec292019.pdf)
+
+Directory: `/resarchivezone/mdwilson_grp/ccmarchivea`
+
+
+
+# Genome folder organization and versions
 
 Shared genomes that can be used are in `mdwilson/genomes/`
 
