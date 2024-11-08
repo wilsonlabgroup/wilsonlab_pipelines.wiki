@@ -9,7 +9,6 @@ Bash script for uploading multiple files over FTP: `upload.sh`
 
 for f in `cat $1`
 do
-echo $i
 ftp -inv ftp-private-2.ebi.ac.uk << EOF
 user aexpress aexpress1
 cd $2
