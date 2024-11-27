@@ -62,7 +62,25 @@ Remove your fastq.gz files from the cluster once you are done (**make sure your 
 
 Dump unassigned reads to Dropbox (if not needed)
 
-Tip: use [`rclone`](https://ostechnix.com/mount-dropbox-using-rclone-in-linux/) to mount dropbox and transfer data 
+# use `rclone` to mount dropbox and transfer data 
+
+## Follow the [instructions](https://ostechnix.com/mount-dropbox-using-rclone-in-linux/) to set up a remote. 
+
+## Optional: mount dropbox using `rclone mount`.
+
+ This step is not necessary but makes it convenient to browse data. 
+
+example: `rclone mount mydropbox:/ ~/dropbox/`
+
+Add the `/` to be able to mount the `teams` and `shared work space` folders. 
+
+## copy data
+
+`rclone copy -v ~/mdwilson/huayun/test_rclone mydropbox:/Wilson\ Lab\'s\ shared\ workspace/archive/test_rclone`
+
+This will copy the content of `test_rclone` to the remote directory `test_rclone`
+
+If dropbox is mounted, `rsync` could also be used. 
 
 # Using the hpc archive space
 
