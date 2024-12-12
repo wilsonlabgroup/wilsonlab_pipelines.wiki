@@ -9,9 +9,7 @@ This section will cover how to get from .fastq to input to R for Seurat. Data ge
 
 ***
 ### Parse Biosciences
-Parse Bio has their own pipeline that can be used to process their data. Instructions for how to download and install their pipeline is available through their [Support Suite](https://support.parsebiosciences.com/hc/en-us). You will need an account to login and access this information. If you do not have an account, use the following:
-* Username: cadia.chan@mail.utoronto.ca
-* Password: Wilsonlab2023
+Parse Bio has their own pipeline that can be used to process their data. Instructions for how to download and install their pipeline is available through their [Support Suite](https://support.parsebiosciences.com/hc/en-us). You will need an account to login and access this information. If you do not have an account, use the lab account (ask Cadia).
 
 **Pipeline download**
 
