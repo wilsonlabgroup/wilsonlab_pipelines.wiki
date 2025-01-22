@@ -1,4 +1,36 @@
 Working with HPC
+# useful HPC tricks
+## Set up no password login from a trusted device 
+1. Create public and private keys using ssh-key-gen on local-host
+
+`ssh-keygen`
+
+2. Copy the public key to remote-host using ssh-copy-id
+
+`ssh-copy-id -i ~/.ssh/id_rsa.pub username@data.ccm.sickkids.ca`
+
+3. login and you shouldn't need password again
+
+## Mounting hpc directories
+
+Mounting the remote directory allows you to access it from a local machine, making it easier to transfer and view data.
+
+- Make a directory for mounting:
+
+`sudo mkdir /mnt/mdwilson`  or use whatever directory you like 
+
+- mount the SMB share (preferred):
+
+See hpc wiki: https://hpc.ccm.sickkids.ca/w/index.php/HPC_FAQ `SMB` section for more details
+
+`sudo mount -t cifs -o username="username" //carbon14.research.sickkids.ca/mdwilson /mnt/mdwilson`
+
+- Mount with sshfs:
+
+`sudo sshfs -o allow_other username@data.ccm.sickkids.ca:/hpf/largeprojects/mdwilson /mnt/mdwilson`
+
+You can also access the hpc and transfer data using tools like FileZilla or Cyberduck.
+
 # Using R studio on the cluster
 
 ## Setting proxy and start Rstudio
