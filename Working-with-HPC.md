@@ -96,7 +96,11 @@ Need to copy from hpf tools directory to an accessible directory first
 
 `cp rstudio_4.4.0_latest_Jul4.sif ~/mdwilson/containers/rstudio_4.4.0_latest_Jul4.sif `
 
- 
+ ## **Skipping workspace restoration** 
+
+add `?restore_workspace=0` after the URL. For example `http://cn200.ccm.sickkids.ca:58939/?restore_workspace=0`
+
+This is useful when rstudio server tries to load a large session or a previously abnormally terminated session and gets stuck. It will start the r session in safe mode and won't try to restore the workspace.
 
 
 
