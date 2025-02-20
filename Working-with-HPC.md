@@ -56,7 +56,7 @@ rstudio
 Launching this image:
 `module load rstudio/4.4.0;export XDG_DATA_HOME=/hpf/largeprojects/mdwilson/user;/hpf/largeprojects/mdwilson/containers/rstudio_user` 
 
-Set `XDG_DATA_HOME` to avoid R files automatically generated in user home directory, which has limited space. 
+**Set `XDG_DATA_HOME` **to avoid R files automatically generated in user home directory, which has limited space. 
 
 You should see messages like this:
 
