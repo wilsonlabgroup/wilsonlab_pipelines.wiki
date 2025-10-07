@@ -20,7 +20,7 @@ mv 1104I7P BOU26682
 Make sure the downloaded files have a PI code like `WL_number` as a prefix. The script uses this prefix to extract information from the inventory table
 
 ```bash
-/mdwilson/scripts/utils/rename_sc_googlesheets.py -h
+~/mdwilson/scripts/utils/rename_sc_googlesheets.py -h
 usage: rename_sc_googlesheets.py [-h] -i INVENTORY [-r] -t TECH_REP_PREFIX [-p PREFIX] [--ext EXT] [--log [LOG]]
                                  [--url URL]
 
