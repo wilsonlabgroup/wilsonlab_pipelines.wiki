@@ -15,38 +15,37 @@ Example:
 mv 1104I7P BOU26682
 ```
 
-
-* **Download up-to-date inventory table:**
-
-Save the inventory file in `mdwilson/repository_V2`. It should be named with a date. The old inventory files could be move to `mdwilson/repository_V2/archive_inventory/`
-
-
 * **Run renaming script to rename files based on inventory table:**
 
-Make sure the downloaded files have `WL_number` as a prefix. The script uses this prefix to extract information from the inventory table
+Make sure the downloaded files have a PI code like `WL_number` as a prefix. The script uses this prefix to extract information from the inventory table
 
 ```bash
-/mdwilson/scripts/utils/rename_sc.py -h
-usage: rename_sc.py [-h] -i INVENTORY [-r] -t TECH_REP_PREFIX [-p PREFIX] [--ext EXT]
+/mdwilson/scripts/utils/rename_sc_googlesheets.py -h
+usage: rename_sc_googlesheets.py [-h] -i INVENTORY [-r] -t TECH_REP_PREFIX [-p PREFIX] [--ext EXT] [--log [LOG]]
+                                 [--url URL]
+
+Rename sequencing files based on sample inventory.
 
 optional arguments:
   -h, --help            show this help message and exit
   -i INVENTORY, --inventory INVENTORY
-                        Name of inventory spreadsheet
-  -r, --run             Flag to actually perform renaming, otherwise, just print old_name/new_name pairs
+                        Inventory CSV filename or 'auto' to download
+  -r, --run             Actually perform renaming, otherwise just print planned renames
   -t TECH_REP_PREFIX, --tech-rep-prefix TECH_REP_PREFIX
-                        DSC for Donnelly and TCAG for TCAG
+                        Tech rep prefix, e.g. DSC or TCAG
   -p PREFIX, --prefix PREFIX
-                        Prefix for lab ID, default to WL
-  --ext EXT             Extension used to search files. Default is .fastq.gz
+                        Prefix for sample IDs (default: WL)
+  --ext EXT             File extension to look for (use 'all' to include all supported)
+  --log [LOG]           Optional log filename (default: rename_log.txt if flag is used)
+  --url URL             Custom Google Sheets CSV URL (optional)
 ```
 
 Run in the directory with fastq/ora files. Example usage:
 
 ```bash
-~/mdwilson/scripts/utils/rename_sc.py -i ~/mdwilson/repository_V2/sequencing_inventory_wilson_lab_2024-08-06_16-05-23.csv -t TCAG --ext .fastq.ora
+~/mdwilson/scripts/utils/rename_sc_googlesheets.py -i auto -t TCAG -p WL 
 ```
-This outputs the old and new file names. Adding flag `-r` will execute the renaming.
+This outputs the old and new file names into a log file named with '--log'. Adding flag `-r` will execute the renaming.
 
 * **Back up `.ora` files onto dropbox:**
 
