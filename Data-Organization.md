@@ -49,7 +49,7 @@ optional arguments:
 ```bash
 /hpf/largeprojects/mdwilson/scripts/utils/rename_sc_googlesheets.py -i auto -t TCAG -p WL 
 ```
-This outputs the old and new file names into a log file named with '--log'. Adding flag `-r` will execute the renaming.
+ * This outputs the old and new file names into a log file named with '--log'. Adding flag `-r` will execute the renaming.
 
 ## Backup fastq onto Dropbox
 
