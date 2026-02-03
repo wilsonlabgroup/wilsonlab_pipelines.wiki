@@ -1,23 +1,24 @@
 # Downloading sequencing data from TCAG
 
-* **Using the command line tool:**
+Using the command line tool:
 
 ```bash
 mdwilson/external/tcag-client-1.4.2 -p TCAG_sequencing_folderID:/ 
 ```
 Download to `mdwilson/repository_V2/original_tar`
 
-* **Rename downloaded directory to the submission ID**
+Rename downloaded directory to the submission ID
 
 Example:
 
 ```bash
 mv 1104I7P BOU26682
 ```
+Log into an interactive node on the cluster
 
-* **Run renaming script to rename files based on inventory table:**
-
-Make sure the downloaded files have a PI code like `WL_number` as a prefix. The script uses this prefix to extract information from the inventory table
+Run renaming script to rename files based on inventory table:
+Make sure the downloaded files have a PI code like `WL_number` as a prefix. The script uses this prefix 
+to extract information from the inventory table
 
 ```bash
 ~/mdwilson/scripts/utils/rename_sc_googlesheets.py -h
@@ -47,7 +48,8 @@ Run in the directory with fastq/ora files. Example usage:
 ```
 This outputs the old and new file names into a log file named with '--log'. Adding flag `-r` will execute the renaming.
 
-* **Back up `.ora` files onto dropbox:**
+Back up `.ora` files onto dropbox: (https://www.dropbox.com/work/Wilson%20Lab's%20shared%20workspace/repository/fastq) 
+Note that this requires you to have a dropbox folder mounted with rclone.
 
 ```bash
 rclone copy -v . \
@@ -55,9 +57,8 @@ rclone copy -v . \
    "mydropbox:/Wilson Lab's shared workspace/repository/fastq/WL4000-WL4501" #insert the necessary 500block file folder here
 ```
 
-Copy renamed .ora files to Dropbox [Wilson Lab's shared workspace/repository/](https://www.dropbox.com/work/Wilson%20Lab's%20shared%20workspace/repository/original_tar) so they are backed up
-
-* **Convert `.ora` files to `fastq.gz` **
+Convert `.ora` files to `fastq.gz`
+* **You can convert individual files like so*
 
 ```bash
 ~/mdwilson/external/bin/orad --ora-reference ~/mdwilson/external/orad_2_6_1/oradata file.fastq.ora 
@@ -67,7 +68,7 @@ Copy renamed .ora files to Dropbox [Wilson Lab's shared workspace/repository/](h
 ```bash
 ~/mdwilson/scripts/utils/run_orad_parallel.py  
 ```
-Dump unassigned reads to Dropbox (if not needed) in the Unassigned folder in a subfolder named with the LIMS ID
+Dump unassigned reads to Dropbox (https://www.dropbox.com/home/Wilson%20Lab's%20shared%20workspace/repository/fastq/Unassigned) in a subfolder named with the LIMS ID
 
 # use `rclone` to mount dropbox and transfer data 
 
