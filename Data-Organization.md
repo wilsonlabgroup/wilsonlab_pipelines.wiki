@@ -49,9 +49,15 @@ This outputs the old and new file names into a log file named with '--log'. Addi
 
 * **Back up `.ora` files onto dropbox:**
 
+```bash
+rclone copy -v . \
+  --include "*.fastq.ora" \
+   "mydropbox:/Wilson Lab's shared workspace/repository/fastq/WL4000-WL4501" #insert the necessary 500block file folder here
+```
+
 Copy renamed .ora files to Dropbox [Wilson Lab's shared workspace/repository/](https://www.dropbox.com/work/Wilson%20Lab's%20shared%20workspace/repository/original_tar) so they are backed up
 
-* **Convert `.ora` files to `fastq.gz` and do your processing**
+* **Convert `.ora` files to `fastq.gz` **
 
 ```bash
 ~/mdwilson/external/bin/orad --ora-reference ~/mdwilson/external/orad_2_6_1/oradata file.fastq.ora 
