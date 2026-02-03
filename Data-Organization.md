@@ -63,28 +63,28 @@ Optional, dump unassigned reads to Dropbox (https://www.dropbox.com/home/Wilson%
 
 ## Convert .ora to .gz
 Convert `.ora` files to `fastq.gz` so they can be used in downstream pipelines
-* **You can convert individual files like so*
+* You can convert individual files like so
 
 ```bash
 /hpf/largeprojects/mdwilson/external/bin/orad --ora-reference ~/mdwilson/external/orad_2_6_1/oradata file.fastq.ora 
 ```
-* **You can also convert using the script run_orad_parallel.py in the scripts/utils/ folder this detects all .fastq.ora in the folder it is invoked in.
+* You can also convert using the script run_orad_parallel.py in the scripts/utils/ folder this detects all .fastq.ora in the folder it is invoked in.
 
 ```bash
 /hpf/largeprojects/mdwilson/scripts/utils/run_orad_parallel.py  
 ```
-Transfer all the fastq.gz files into the repository
+* Transfer all the fastq.gz files into the repository
 
 ```bash
 /hpf/largeprojects/mdwilson/repository_V2/original_tar/LIMSID/etc/etc/*.fastq.gz ~/mdwilson/repository_V2/fastq
 ```
 
-##Symlink to user defined folders
+## Symlink to user defined folders
 
-to not clutter the fastq folder you may want to invoke commands in your own folders organized
-however you like. To make this easy you can symlink to the fastq.gz files into a given folder.
-We have a helper funciton for this which will take a list -l which is a row deliminated list of fastq.gz files 
-in the repository and create a funcitonal symlink to it in the folder it is invoked in.
+* to not clutter the fastq folder you may want to invoke commands in your own folders organized
+  however you like. To make this easy you can symlink to the fastq.gz files into a given folder.
+  We have a helper funciton for this which will take a list -l which is a row deliminated list of fastq.gz files 
+  in the repository and create a funcitonal symlink to it in the folder it is invoked in.
 
 ```bash
 /hpf/largeprojects/mdwilson/scripts/utils/symlink_fastq.py -l fastq_list.txt
