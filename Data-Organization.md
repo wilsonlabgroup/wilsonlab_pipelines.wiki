@@ -1,14 +1,15 @@
 # Initial File proccessing
 
 ## Download data from TCAG
-Using the command line tool:
+
+* Using the command line tool:
 
 ```bash
 /hpf/largeprojects/mdwilson/external/tcag-client-1.4.2 -p TCAG_sequencing_folderID:/ 
 ```
-Download to `mdwilson/repository_V2/original_tar`
+ * Download to `mdwilson/repository_V2/original_tar`
 
-Rename downloaded directory to the submission ID
+ * Rename downloaded directory to the submission ID
 
 Example:
 
@@ -16,18 +17,18 @@ Example:
 mv 1104I7P BOU26682
 ```
 ## Rename files so they follow Wilson lab standards
-Log into an interactive node on the cluster
+ * Log into an interactive node on the cluster
 
-Run renaming script to rename files based on inventory table:
-Make sure the downloaded files have a PI code like `WL_number` as a prefix. The script uses this prefix 
-to extract information from the inventory table
+ * Run renaming script to rename files based on inventory table:
+   Make sure the downloaded files have a PI code like `WL_number` as a prefix. The script uses this prefix 
+   to extract information from the inventory table
 
 ```bash
 /hpf/largeprojects/mdwilson/scripts/utils/rename_sc_googlesheets.py -h
 usage: rename_sc_googlesheets.py [-h] -i INVENTORY [-r] -t TECH_REP_PREFIX [-p PREFIX] [--ext EXT] [--log [LOG]]
                                  [--url URL]
 
-Rename sequencing files based on sample inventory.
+ * Rename sequencing files based on sample inventory.
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -43,23 +44,24 @@ optional arguments:
   --url URL             Custom Google Sheets CSV URL (optional)
 ```
 
-Run in the directory with fastq/ora files. Example usage:
+ * Run in the directory with fastq/ora files. Example usage:
 
 ```bash
 /hpf/largeprojects/mdwilson/scripts/utils/rename_sc_googlesheets.py -i auto -t TCAG -p WL 
 ```
 This outputs the old and new file names into a log file named with '--log'. Adding flag `-r` will execute the renaming.
 
-** Backup fastq onto Dropbox
-Back up `.ora` files onto dropbox: (https://www.dropbox.com/work/Wilson%20Lab's%20shared%20workspace/repository/fastq) 
-Note that this requires you to have a dropbox folder mounted with rclone.
+## Backup fastq onto Dropbox
+
+ * Back up `.ora` files onto dropbox: (https://www.dropbox.com/work/Wilson%20Lab's%20shared%20workspace/repository/fastq) 
+   Note that this requires you to have a dropbox folder mounted with rclone.
 
 ```bash
 rclone copy -v . \
   --include "*.fastq.ora" \
    "mydropbox:/Wilson Lab's shared workspace/repository/fastq/WL4000-WL4501" #insert the necessary 500block file folder here
 ```
-Optional, dump unassigned reads to Dropbox (https://www.dropbox.com/home/Wilson%20Lab's%20shared%20workspace/repository/fastq/Unassigned) in a subfolder named with the LIMS ID
+ * Optional, dump unassigned reads to Dropbox (https://www.dropbox.com/home/Wilson%20Lab's%20shared%20workspace/repository/fastq/Unassigned) in a      subfolder named with the LIMS ID
 
 ## Convert .ora to .gz
 Convert `.ora` files to `fastq.gz` so they can be used in downstream pipelines
