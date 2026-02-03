@@ -62,10 +62,12 @@ Copy renamed .ora files to Dropbox [Wilson Lab's shared workspace/repository/](h
 ```bash
 ~/mdwilson/external/bin/orad --ora-reference ~/mdwilson/external/orad_2_6_1/oradata file.fastq.ora 
 ```
+* **You can also convert using the script run_orad_parallel.py in the scripts/utils/ folder this detects all .fastq.ora in the folder it is invoked in.
 
-Remove your fastq.gz files from the cluster once you are done (**make sure your files are backed up**)
-
-Dump unassigned reads to Dropbox (if not needed)
+```bash
+~/mdwilson/scripts/utils/run_orad_parallel.py  
+```
+Dump unassigned reads to Dropbox (if not needed) in the Unassigned folder in a subfolder named with the LIMS ID
 
 # use `rclone` to mount dropbox and transfer data 
 
